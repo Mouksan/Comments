@@ -337,11 +337,11 @@ export const _testBuildChatHistory = typeof process !== 'undefined' && process?.
 // Fork: short mode. The rule closes the system prompt (so it beats any vibe or
 // roll), the reminder closes the last user message (read right before answering).
 const SHORT_MODE_RULE = `## SHORT MODE (overrides any style or roll above)
-This is a fast live chat, not reviews. Most comments are 2-12 words, none longer than 25. One thought per comment, one line.
+This is a fast live chat, not reviews. Most comments are 6-15 words, none longer than 25. One thought per comment, one line.
 Never quote or retell the chapter, not even a few words in quotation marks: everyone has just read it, so react straight away.
-Slang, swearing, typos, lowercase, keysmash and memes are welcome. Never explain a joke or analyse the writing, the prompt or the character card.
+Slang, swearing, typos, lowercase, keysmash and modern memes are welcome. Never explain a joke or analyse the writing, the prompt or the character card.
 The "reply" object works as usual: its "quote" field copies another COMMENT, never the chapter.`;
-const SHORT_MODE_REMINDER = '[Short mode: 2-12 words per comment, 25 at most. No quoting the chapter.]';
+const SHORT_MODE_REMINDER = '[Short mode: 6-15 words per comment, 25 at most. No quoting the chapter.]';
 
 function assemblePrompt(parts) {
     const userMessages = [
