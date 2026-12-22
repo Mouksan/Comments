@@ -25,6 +25,7 @@ const FIELD_MAP = {
     dsc_count:          { prop: 'userCount',                   type: 'number' },
     dsc_timeout:        { prop: 'responseTimeoutSec',          type: 'number' },
     dsc_depth:          { prop: 'contextDepth',                type: 'number' },
+    dsc_short:          { prop: 'shortMode',                   type: 'checkbox' },
     dsc_userturn:       { prop: 'includeUserTurn',             type: 'checkbox' },
     dsc_hist:           { prop: 'includeChatHistory',          type: 'checkbox' },
     dsc_persona:        { prop: 'includePersona',              type: 'checkbox' },

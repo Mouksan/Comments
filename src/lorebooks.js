@@ -480,6 +480,7 @@ export function buildGenerationFingerprintInput(input = {}) {
         // stickers, memes, rating) — those change the contract text and what
         // the media resolver attaches.
         ...(input.mediaHash ? { mediaHash: normalizeString(input.mediaHash) } : {}),
+        ...(settings.shortMode ? { shortMode: true } : {}),
         promptTemplate: normalizeString(settings.promptTemplate),
         stylePrompt: normalizeString(input.stylePrompt),
         userCount: Number.isFinite(parsedCount) && parsedCount !== 0 ? parsedCount : 5,
@@ -517,6 +518,7 @@ export function buildGenerationFingerprint(input) {
         // (and image-less posts) hash identically to before the feature.
         ...(source.imagesHash ? { imagesHash: normalizeString(source.imagesHash) } : {}),
         ...(source.mediaHash ? { mediaHash: normalizeString(source.mediaHash) } : {}),
+        ...(source.shortMode ? { shortMode: true } : {}),
         promptTemplate: normalizeString(source.promptTemplate),
         stylePrompt: normalizeString(source.stylePrompt),
         userCount: Number.isFinite(parsedCount) && parsedCount !== 0 ? parsedCount : 5,

@@ -192,7 +192,8 @@ function buildChatHistoryParts(anchorMsgId, anchorSwipeIdx, ctx = getCtx()) {
                     + `Part 1 — ${userName}:\n${extractText(turn.mes || '')}\n`
                     + `Part 2 — ${anchorName}:\n${anchorText}\n`
                     + `Split the thread between both parts: about a third of the comments react to Part 1, the rest to Part 2. `
-                    + `Quote specific lines from each; a comment linking Part 1 to Part 2 counts for both. Neither part may hijack the thread.]`,
+                    + (settings.shortMode ? 'A comment' : 'Quote specific lines from each; a comment')
+                    + ` linking Part 1 to Part 2 counts for both. Neither part may hijack the thread.]`,
             };
         }
         return {
@@ -333,6 +334,15 @@ export const _testBuildChatHistory = typeof process !== 'undefined' && process?.
  * TextCompletionService.constructPrompt formats the trailing assistant as
  * prefill for text-completion backends).
  */
+// Fork: short mode. The rule closes the system prompt (so it beats any vibe or
+// roll), the reminder closes the last user message (read right before answering).
+const SHORT_MODE_RULE = `## SHORT MODE (overrides any style or roll above)
+This is a fast live chat, not reviews. Most comments are 2-12 words, none longer than 25. One thought per comment, one line.
+Never quote or retell the chapter, not even a few words in quotation marks: everyone has just read it, so react straight away.
+Slang, swearing, typos, lowercase, keysmash and memes are welcome. Never explain a joke or analyse the writing, the prompt or the character card.
+The "reply" object works as usual: its "quote" field copies another COMMENT, never the chapter.`;
+const SHORT_MODE_REMINDER = '[Short mode: 2-12 words per comment, 25 at most. No quoting the chapter.]';
+
 function assemblePrompt(parts) {
     const userMessages = [
         parts.persona,
@@ -351,6 +361,10 @@ function assemblePrompt(parts) {
         if (parts.jailbreakRole === 'user') userMessages[0] = `${parts.jailbreak}\n\n${userMessages[0]}`;
         else if (parts.jailbreakRole === 'assistant') assistantPrefill = parts.jailbreak;
         else systemPrompt = `${systemPrompt}\n\n${parts.jailbreak}`;
+    }
+    if (parts.shortMode) {
+        systemPrompt = `${systemPrompt}\n\n${SHORT_MODE_RULE}`;
+        userMessages[userMessages.length - 1] += `\n\n${SHORT_MODE_REMINDER}`;
     }
     return { systemPrompt, userMessages, assistantPrefill };
 }
@@ -444,6 +458,7 @@ function assembleCompletePrompt({ ctx, stylePrompt, lore, anchorMsgId, anchorSwi
             ? resolveSTMacro(String(settings.jailbreakText || '').trim())
             : '',
         jailbreakRole: settings.jailbreakRole,
+        shortMode: Boolean(settings.shortMode),
     };
     return {
         ...assemblePrompt(parts),
